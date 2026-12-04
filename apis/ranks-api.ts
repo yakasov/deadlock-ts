@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Deadlock API
- *  ## API Clients  We have auto generated and updated clients for many languages. You can find them here: [https://github.com/deadlock-api/openapi-clients](https://github.com/deadlock-api/openapi-clients)  ## Support the Deadlock API  Whether you\'re building your own database, developing data science projects, or enhancing your website with game and player analytics, the Deadlock API has the data you need.  Your sponsorship helps keep this resource open, free and future-proof for everyone. By supporting the Deadlock API, you will enable continued development, new features and reliable access for developers, analysts and streamers worldwide.  Help us continue to provide the data you need - sponsor the Deadlock API today!  **-> You can Sponsor the Deadlock API on [Patreon](https://www.patreon.com/c/user?u=68961896) or [GitHub](https://github.com/sponsors/raimannma)**  ## Disclaimer _deadlock-api.com is not endorsed by Valve and does not reflect the views or opinions of Valve or anyone officially involved in producing or managing Valve properties. Valve and all associated properties are trademarks or registered trademarks of Valve Corporation_         
+ *  ## API Clients  We have auto generated and updated clients for many languages. You can find them here: [https://github.com/deadlock-api/openapi-clients](https://github.com/deadlock-api/openapi-clients)  ## Load Shedding  Endpoints backed by the database queue uncached queries when it is busy. If a query waits too long, the request fails with `503 Service Unavailable` and a `Retry-After` header: wait that many seconds before retrying, and don\'t send many uncached requests in parallel from one client. Requests with an API key have a larger share of the queue.  A query that runs into the time limit fails with `504 Gateway Timeout`. The same request then fails right away for a few minutes instead of running again; the `Retry-After` header says how many seconds are left. Narrow the filters instead of retrying the same request.  ## Support the Deadlock API  Whether you\'re building your own database, developing data science projects, or enhancing your website with game and player analytics, the Deadlock API has the data you need.  Your sponsorship helps keep this resource open, free and future-proof for everyone. By supporting the Deadlock API, you will enable continued development, new features and reliable access for developers, analysts and streamers worldwide.  Help us continue to provide the data you need - sponsor the Deadlock API today!  **-> You can Sponsor the Deadlock API on [Patreon](https://www.patreon.com/c/user?u=68961896) or [GitHub](https://github.com/sponsors/raimannma)**  ## Disclaimer _deadlock-api.com is not endorsed by Valve and does not reflect the views or opinions of Valve or anyone officially involved in producing or managing Valve properties. Valve and all associated properties are trademarks or registered trademarks of Valve Corporation_         
  *
  * The version of the OpenAPI document: 0.1.0
  * 
@@ -112,6 +112,49 @@ export const RanksApiAxiosParamCreator = function (configuration?: Configuration
                 options: localVarRequestOptions,
             };
         },
+        /**
+         * Returns the tier badge with its I-VI division numeral drawn on it (binary, not a URL). Use `?format=webp` for WebP.
+         * @summary Rank Subrank Image
+         * @param {number} tier Rank tier (1-11)
+         * @param {number} subrank Division within the tier (1-6)
+         * @param {SubrankImageFormatEnum} [format] Image format. Defaults to &#x60;png&#x60;. Supported: &#x60;png&#x60;, &#x60;webp&#x60;.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        subrankImage: async (tier: number, subrank: number, format?: SubrankImageFormatEnum, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'tier' is not null or undefined
+            assertParamExists('subrankImage', 'tier', tier)
+            // verify required parameter 'subrank' is not null or undefined
+            assertParamExists('subrankImage', 'subrank', subrank)
+            const localVarPath = `/v1/assets/ranks/{tier}/{subrank}/image`
+                .replace('{tier}', encodeURIComponent(String(tier)))
+                .replace('{subrank}', encodeURIComponent(String(subrank)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (format !== undefined) {
+                localVarQueryParameter['format'] = format;
+            }
+
+            localVarHeaderParameter['Accept'] = 'image/png,image/webp';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
     }
 };
 
@@ -150,6 +193,21 @@ export const RanksApiFp = function(configuration?: Configuration) {
             const localVarOperationServerBasePath = operationServerMap['RanksApi.listRanks']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
+        /**
+         * Returns the tier badge with its I-VI division numeral drawn on it (binary, not a URL). Use `?format=webp` for WebP.
+         * @summary Rank Subrank Image
+         * @param {number} tier Rank tier (1-11)
+         * @param {number} subrank Division within the tier (1-6)
+         * @param {SubrankImageFormatEnum} [format] Image format. Defaults to &#x60;png&#x60;. Supported: &#x60;png&#x60;, &#x60;webp&#x60;.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async subrankImage(tier: number, subrank: number, format?: SubrankImageFormatEnum, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<number>>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.subrankImage(tier, subrank, format, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['RanksApi.subrankImage']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
     }
 };
 
@@ -178,6 +236,16 @@ export const RanksApiFactory = function (configuration?: Configuration, basePath
          */
         listRanks(requestParameters: RanksApiListRanksRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<Array<Rank>> {
             return localVarFp.listRanks(requestParameters.language, requestParameters.clientVersion, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns the tier badge with its I-VI division numeral drawn on it (binary, not a URL). Use `?format=webp` for WebP.
+         * @summary Rank Subrank Image
+         * @param {RanksApiSubrankImageRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        subrankImage(requestParameters: RanksApiSubrankImageRequest, options?: RawAxiosRequestConfig): AxiosPromise<Array<number>> {
+            return localVarFp.subrankImage(requestParameters.tier, requestParameters.subrank, requestParameters.format, options).then((request) => request(axios, basePath));
         },
     };
 };
@@ -218,6 +286,26 @@ export interface RanksApiListRanksRequest {
 }
 
 /**
+ * Request parameters for subrankImage operation in RanksApi.
+ */
+export interface RanksApiSubrankImageRequest {
+    /**
+     * Rank tier (1-11)
+     */
+    readonly tier: number
+
+    /**
+     * Division within the tier (1-6)
+     */
+    readonly subrank: number
+
+    /**
+     * Image format. Defaults to &#x60;png&#x60;. Supported: &#x60;png&#x60;, &#x60;webp&#x60;.
+     */
+    readonly format?: SubrankImageFormatEnum
+}
+
+/**
  * RanksApi - object-oriented interface
  */
 export class RanksApi extends BaseAPI {
@@ -241,6 +329,17 @@ export class RanksApi extends BaseAPI {
      */
     public listRanks(requestParameters: RanksApiListRanksRequest = {}, options?: RawAxiosRequestConfig) {
         return RanksApiFp(this.configuration).listRanks(requestParameters.language, requestParameters.clientVersion, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns the tier badge with its I-VI division numeral drawn on it (binary, not a URL). Use `?format=webp` for WebP.
+     * @summary Rank Subrank Image
+     * @param {RanksApiSubrankImageRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public subrankImage(requestParameters: RanksApiSubrankImageRequest, options?: RawAxiosRequestConfig) {
+        return RanksApiFp(this.configuration).subrankImage(requestParameters.tier, requestParameters.subrank, requestParameters.format, options).then((request) => request(this.axios, this.basePath));
     }
 }
 
@@ -308,3 +407,8 @@ export const ListRanksLanguageEnum = {
     Vietnamese: 'vietnamese',
 } as const;
 export type ListRanksLanguageEnum = typeof ListRanksLanguageEnum[keyof typeof ListRanksLanguageEnum];
+export const SubrankImageFormatEnum = {
+    Png: 'png',
+    Webp: 'webp',
+} as const;
+export type SubrankImageFormatEnum = typeof SubrankImageFormatEnum[keyof typeof SubrankImageFormatEnum];

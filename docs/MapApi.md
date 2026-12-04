@@ -9,7 +9,7 @@ All URIs are relative to *https://api.deadlock-api.com*
 # **getMap**
 > MapData getMap()
 
-Map metadata for a client version: the minimap radius, image-layer CDN URLs, the relative positions of every objective/tower marker, and the three zip-line lane cubic splines. Defaults to the latest known client version.
+Map metadata for a client version: the minimap radius, image-layer CDN URLs, the relative positions of every objective/tower marker, the three zip-line lane cubic splines and, from build 6711 on, the neutral camps. `entities` lists the interactable map entities (crates, golden statues, bounce pads, shops, teleporters, ...) for builds whose assets include the map entity lump extract. Defaults to the latest known client version.
 
 ### Example
 
@@ -53,7 +53,7 @@ No authorization required
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**200** |  |  -  |
+|**200** | OK |  -  |
 |**404** | Requested client_version is not available |  -  |
 |**500** | Failed to load source assets |  -  |
 

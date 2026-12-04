@@ -1,6 +1,6 @@
 /**
  * Deadlock API
- *  ## API Clients  We have auto generated and updated clients for many languages. You can find them here: [https://github.com/deadlock-api/openapi-clients](https://github.com/deadlock-api/openapi-clients)  ## Support the Deadlock API  Whether you\'re building your own database, developing data science projects, or enhancing your website with game and player analytics, the Deadlock API has the data you need.  Your sponsorship helps keep this resource open, free and future-proof for everyone. By supporting the Deadlock API, you will enable continued development, new features and reliable access for developers, analysts and streamers worldwide.  Help us continue to provide the data you need - sponsor the Deadlock API today!  **-> You can Sponsor the Deadlock API on [Patreon](https://www.patreon.com/c/user?u=68961896) or [GitHub](https://github.com/sponsors/raimannma)**  ## Disclaimer _deadlock-api.com is not endorsed by Valve and does not reflect the views or opinions of Valve or anyone officially involved in producing or managing Valve properties. Valve and all associated properties are trademarks or registered trademarks of Valve Corporation_
+ *  ## API Clients  We have auto generated and updated clients for many languages. You can find them here: [https://github.com/deadlock-api/openapi-clients](https://github.com/deadlock-api/openapi-clients)  ## Load Shedding  Endpoints backed by the database queue uncached queries when it is busy. If a query waits too long, the request fails with `503 Service Unavailable` and a `Retry-After` header: wait that many seconds before retrying, and don\'t send many uncached requests in parallel from one client. Requests with an API key have a larger share of the queue.  A query that runs into the time limit fails with `504 Gateway Timeout`. The same request then fails right away for a few minutes instead of running again; the `Retry-After` header says how many seconds are left. Narrow the filters instead of retrying the same request.  ## Support the Deadlock API  Whether you\'re building your own database, developing data science projects, or enhancing your website with game and player analytics, the Deadlock API has the data you need.  Your sponsorship helps keep this resource open, free and future-proof for everyone. By supporting the Deadlock API, you will enable continued development, new features and reliable access for developers, analysts and streamers worldwide.  Help us continue to provide the data you need - sponsor the Deadlock API today!  **-> You can Sponsor the Deadlock API on [Patreon](https://www.patreon.com/c/user?u=68961896) or [GitHub](https://github.com/sponsors/raimannma)**  ## Disclaimer _deadlock-api.com is not endorsed by Valve and does not reflect the views or opinions of Valve or anyone officially involved in producing or managing Valve properties. Valve and all associated properties are trademarks or registered trademarks of Valve Corporation_
  *
  * The version of the OpenAPI document: 0.1.0
  *
@@ -21,36 +21,40 @@ export declare const LeaderboardApiAxiosParamCreator: (configuration?: Configura
      *  Returns the leaderboard.  ### Note:  Valve updates the leaderboard once per hour.  ### Rate Limits: | Type | Limit | | ---- | ----- | | IP | 100req/s | | Key | - | | Global | - |
      * @summary Leaderboard
      * @param {LeaderboardRegionEnum} region The region to fetch the leaderboard for.
+     * @param {number} [leaderboardId] Leaderboard to fetch, e.g. a ranked season\&#39;s &#x60;leaderboard_id&#x60; from &lt;https://api.deadlock-api.com/v1/assets/ranked-seasons&gt;. Defaults to the current one.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    leaderboard: (region: LeaderboardRegionEnum, options?: RawAxiosRequestConfig) => Promise<RequestArgs>;
+    leaderboard: (region: LeaderboardRegionEnum, leaderboardId?: number, options?: RawAxiosRequestConfig) => Promise<RequestArgs>;
     /**
      *  Returns the leaderboard for a specific hero.  ### Note:  Valve updates the leaderboard once per hour.  ### Rate Limits: | Type | Limit | | ---- | ----- | | IP | 100req/s | | Key | - | | Global | - |
      * @summary Hero Leaderboard
      * @param {LeaderboardHeroRegionEnum} region The region to fetch the leaderboard for.
      * @param {number} heroId The hero ID to fetch the leaderboard for. See more: &lt;https://api.deadlock-api.com/v1/assets/heroes&gt;
+     * @param {number} [leaderboardId] Leaderboard to fetch, e.g. a ranked season\&#39;s &#x60;leaderboard_id&#x60; from &lt;https://api.deadlock-api.com/v1/assets/ranked-seasons&gt;. Defaults to the current one.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    leaderboardHero: (region: LeaderboardHeroRegionEnum, heroId: number, options?: RawAxiosRequestConfig) => Promise<RequestArgs>;
+    leaderboardHero: (region: LeaderboardHeroRegionEnum, heroId: number, leaderboardId?: number, options?: RawAxiosRequestConfig) => Promise<RequestArgs>;
     /**
      *  Returns the leaderboard for a specific hero, serialized as protobuf message.  You have to decode the protobuf message.  Protobuf definitions can be found here: [https://github.com/SteamDatabase/Protobufs](https://github.com/SteamDatabase/Protobufs)  Relevant Protobuf Message: - CMsgClientToGcGetLeaderboardResponse  ### Note:  Valve updates the leaderboard once per hour.  ### Rate Limits: | Type | Limit | | ---- | ----- | | IP | 100req/s | | Key | - | | Global | - |
      * @summary Hero Leaderboard as Protobuf
      * @param {LeaderboardHeroRawRegionEnum} region The region to fetch the leaderboard for.
      * @param {number} heroId The hero ID to fetch the leaderboard for. See more: &lt;https://api.deadlock-api.com/v1/assets/heroes&gt;
+     * @param {number} [leaderboardId] Leaderboard to fetch, e.g. a ranked season\&#39;s &#x60;leaderboard_id&#x60; from &lt;https://api.deadlock-api.com/v1/assets/ranked-seasons&gt;. Defaults to the current one.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    leaderboardHeroRaw: (region: LeaderboardHeroRawRegionEnum, heroId: number, options?: RawAxiosRequestConfig) => Promise<RequestArgs>;
+    leaderboardHeroRaw: (region: LeaderboardHeroRawRegionEnum, heroId: number, leaderboardId?: number, options?: RawAxiosRequestConfig) => Promise<RequestArgs>;
     /**
      *  Returns the leaderboard, serialized as protobuf message.  You have to decode the protobuf message.  Protobuf definitions can be found here: [https://github.com/SteamDatabase/Protobufs](https://github.com/SteamDatabase/Protobufs)  Relevant Protobuf Message: - CMsgClientToGcGetLeaderboardResponse  ### Note:  Valve updates the leaderboard once per hour.  ### Rate Limits: | Type | Limit | | ---- | ----- | | IP | 100req/s | | Key | - | | Global | - |
      * @summary Leaderboard as Protobuf
      * @param {LeaderboardRawRegionEnum} region The region to fetch the leaderboard for.
+     * @param {number} [leaderboardId] Leaderboard to fetch, e.g. a ranked season\&#39;s &#x60;leaderboard_id&#x60; from &lt;https://api.deadlock-api.com/v1/assets/ranked-seasons&gt;. Defaults to the current one.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    leaderboardRaw: (region: LeaderboardRawRegionEnum, options?: RawAxiosRequestConfig) => Promise<RequestArgs>;
+    leaderboardRaw: (region: LeaderboardRawRegionEnum, leaderboardId?: number, options?: RawAxiosRequestConfig) => Promise<RequestArgs>;
 };
 /**
  * LeaderboardApi - functional programming interface
@@ -60,36 +64,40 @@ export declare const LeaderboardApiFp: (configuration?: Configuration) => {
      *  Returns the leaderboard.  ### Note:  Valve updates the leaderboard once per hour.  ### Rate Limits: | Type | Limit | | ---- | ----- | | IP | 100req/s | | Key | - | | Global | - |
      * @summary Leaderboard
      * @param {LeaderboardRegionEnum} region The region to fetch the leaderboard for.
+     * @param {number} [leaderboardId] Leaderboard to fetch, e.g. a ranked season\&#39;s &#x60;leaderboard_id&#x60; from &lt;https://api.deadlock-api.com/v1/assets/ranked-seasons&gt;. Defaults to the current one.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    leaderboard(region: LeaderboardRegionEnum, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Leaderboard>>;
+    leaderboard(region: LeaderboardRegionEnum, leaderboardId?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Leaderboard>>;
     /**
      *  Returns the leaderboard for a specific hero.  ### Note:  Valve updates the leaderboard once per hour.  ### Rate Limits: | Type | Limit | | ---- | ----- | | IP | 100req/s | | Key | - | | Global | - |
      * @summary Hero Leaderboard
      * @param {LeaderboardHeroRegionEnum} region The region to fetch the leaderboard for.
      * @param {number} heroId The hero ID to fetch the leaderboard for. See more: &lt;https://api.deadlock-api.com/v1/assets/heroes&gt;
+     * @param {number} [leaderboardId] Leaderboard to fetch, e.g. a ranked season\&#39;s &#x60;leaderboard_id&#x60; from &lt;https://api.deadlock-api.com/v1/assets/ranked-seasons&gt;. Defaults to the current one.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    leaderboardHero(region: LeaderboardHeroRegionEnum, heroId: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Leaderboard>>;
+    leaderboardHero(region: LeaderboardHeroRegionEnum, heroId: number, leaderboardId?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Leaderboard>>;
     /**
      *  Returns the leaderboard for a specific hero, serialized as protobuf message.  You have to decode the protobuf message.  Protobuf definitions can be found here: [https://github.com/SteamDatabase/Protobufs](https://github.com/SteamDatabase/Protobufs)  Relevant Protobuf Message: - CMsgClientToGcGetLeaderboardResponse  ### Note:  Valve updates the leaderboard once per hour.  ### Rate Limits: | Type | Limit | | ---- | ----- | | IP | 100req/s | | Key | - | | Global | - |
      * @summary Hero Leaderboard as Protobuf
      * @param {LeaderboardHeroRawRegionEnum} region The region to fetch the leaderboard for.
      * @param {number} heroId The hero ID to fetch the leaderboard for. See more: &lt;https://api.deadlock-api.com/v1/assets/heroes&gt;
+     * @param {number} [leaderboardId] Leaderboard to fetch, e.g. a ranked season\&#39;s &#x60;leaderboard_id&#x60; from &lt;https://api.deadlock-api.com/v1/assets/ranked-seasons&gt;. Defaults to the current one.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    leaderboardHeroRaw(region: LeaderboardHeroRawRegionEnum, heroId: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<number>>>;
+    leaderboardHeroRaw(region: LeaderboardHeroRawRegionEnum, heroId: number, leaderboardId?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<number>>>;
     /**
      *  Returns the leaderboard, serialized as protobuf message.  You have to decode the protobuf message.  Protobuf definitions can be found here: [https://github.com/SteamDatabase/Protobufs](https://github.com/SteamDatabase/Protobufs)  Relevant Protobuf Message: - CMsgClientToGcGetLeaderboardResponse  ### Note:  Valve updates the leaderboard once per hour.  ### Rate Limits: | Type | Limit | | ---- | ----- | | IP | 100req/s | | Key | - | | Global | - |
      * @summary Leaderboard as Protobuf
      * @param {LeaderboardRawRegionEnum} region The region to fetch the leaderboard for.
+     * @param {number} [leaderboardId] Leaderboard to fetch, e.g. a ranked season\&#39;s &#x60;leaderboard_id&#x60; from &lt;https://api.deadlock-api.com/v1/assets/ranked-seasons&gt;. Defaults to the current one.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    leaderboardRaw(region: LeaderboardRawRegionEnum, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<number>>>;
+    leaderboardRaw(region: LeaderboardRawRegionEnum, leaderboardId?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<number>>>;
 };
 /**
  * LeaderboardApi - factory interface
@@ -136,6 +144,10 @@ export interface LeaderboardApiLeaderboardRequest {
      * The region to fetch the leaderboard for.
      */
     readonly region: LeaderboardRegionEnum;
+    /**
+     * Leaderboard to fetch, e.g. a ranked season\&#39;s &#x60;leaderboard_id&#x60; from &lt;https://api.deadlock-api.com/v1/assets/ranked-seasons&gt;. Defaults to the current one.
+     */
+    readonly leaderboardId?: number;
 }
 /**
  * Request parameters for leaderboardHero operation in LeaderboardApi.
@@ -149,6 +161,10 @@ export interface LeaderboardApiLeaderboardHeroRequest {
      * The hero ID to fetch the leaderboard for. See more: &lt;https://api.deadlock-api.com/v1/assets/heroes&gt;
      */
     readonly heroId: number;
+    /**
+     * Leaderboard to fetch, e.g. a ranked season\&#39;s &#x60;leaderboard_id&#x60; from &lt;https://api.deadlock-api.com/v1/assets/ranked-seasons&gt;. Defaults to the current one.
+     */
+    readonly leaderboardId?: number;
 }
 /**
  * Request parameters for leaderboardHeroRaw operation in LeaderboardApi.
@@ -162,6 +178,10 @@ export interface LeaderboardApiLeaderboardHeroRawRequest {
      * The hero ID to fetch the leaderboard for. See more: &lt;https://api.deadlock-api.com/v1/assets/heroes&gt;
      */
     readonly heroId: number;
+    /**
+     * Leaderboard to fetch, e.g. a ranked season\&#39;s &#x60;leaderboard_id&#x60; from &lt;https://api.deadlock-api.com/v1/assets/ranked-seasons&gt;. Defaults to the current one.
+     */
+    readonly leaderboardId?: number;
 }
 /**
  * Request parameters for leaderboardRaw operation in LeaderboardApi.
@@ -171,6 +191,10 @@ export interface LeaderboardApiLeaderboardRawRequest {
      * The region to fetch the leaderboard for.
      */
     readonly region: LeaderboardRawRegionEnum;
+    /**
+     * Leaderboard to fetch, e.g. a ranked season\&#39;s &#x60;leaderboard_id&#x60; from &lt;https://api.deadlock-api.com/v1/assets/ranked-seasons&gt;. Defaults to the current one.
+     */
+    readonly leaderboardId?: number;
 }
 /**
  * LeaderboardApi - object-oriented interface
@@ -183,7 +207,7 @@ export declare class LeaderboardApi extends BaseAPI {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    leaderboard(requestParameters: LeaderboardApiLeaderboardRequest, options?: RawAxiosRequestConfig): Promise<import("axios").AxiosResponse<Leaderboard, any, {}>>;
+    leaderboard(requestParameters: LeaderboardApiLeaderboardRequest, options?: RawAxiosRequestConfig): Promise<import("axios").AxiosResponse<Leaderboard, any, {}, any>>;
     /**
      *  Returns the leaderboard for a specific hero.  ### Note:  Valve updates the leaderboard once per hour.  ### Rate Limits: | Type | Limit | | ---- | ----- | | IP | 100req/s | | Key | - | | Global | - |
      * @summary Hero Leaderboard
@@ -191,7 +215,7 @@ export declare class LeaderboardApi extends BaseAPI {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    leaderboardHero(requestParameters: LeaderboardApiLeaderboardHeroRequest, options?: RawAxiosRequestConfig): Promise<import("axios").AxiosResponse<Leaderboard, any, {}>>;
+    leaderboardHero(requestParameters: LeaderboardApiLeaderboardHeroRequest, options?: RawAxiosRequestConfig): Promise<import("axios").AxiosResponse<Leaderboard, any, {}, any>>;
     /**
      *  Returns the leaderboard for a specific hero, serialized as protobuf message.  You have to decode the protobuf message.  Protobuf definitions can be found here: [https://github.com/SteamDatabase/Protobufs](https://github.com/SteamDatabase/Protobufs)  Relevant Protobuf Message: - CMsgClientToGcGetLeaderboardResponse  ### Note:  Valve updates the leaderboard once per hour.  ### Rate Limits: | Type | Limit | | ---- | ----- | | IP | 100req/s | | Key | - | | Global | - |
      * @summary Hero Leaderboard as Protobuf
@@ -199,7 +223,7 @@ export declare class LeaderboardApi extends BaseAPI {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    leaderboardHeroRaw(requestParameters: LeaderboardApiLeaderboardHeroRawRequest, options?: RawAxiosRequestConfig): Promise<import("axios").AxiosResponse<number[], any, {}>>;
+    leaderboardHeroRaw(requestParameters: LeaderboardApiLeaderboardHeroRawRequest, options?: RawAxiosRequestConfig): Promise<import("axios").AxiosResponse<number[], any, {}, any>>;
     /**
      *  Returns the leaderboard, serialized as protobuf message.  You have to decode the protobuf message.  Protobuf definitions can be found here: [https://github.com/SteamDatabase/Protobufs](https://github.com/SteamDatabase/Protobufs)  Relevant Protobuf Message: - CMsgClientToGcGetLeaderboardResponse  ### Note:  Valve updates the leaderboard once per hour.  ### Rate Limits: | Type | Limit | | ---- | ----- | | IP | 100req/s | | Key | - | | Global | - |
      * @summary Leaderboard as Protobuf
@@ -207,7 +231,7 @@ export declare class LeaderboardApi extends BaseAPI {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    leaderboardRaw(requestParameters: LeaderboardApiLeaderboardRawRequest, options?: RawAxiosRequestConfig): Promise<import("axios").AxiosResponse<number[], any, {}>>;
+    leaderboardRaw(requestParameters: LeaderboardApiLeaderboardRawRequest, options?: RawAxiosRequestConfig): Promise<import("axios").AxiosResponse<number[], any, {}, any>>;
 }
 export declare const LeaderboardRegionEnum: {
     readonly Europe: "Europe";

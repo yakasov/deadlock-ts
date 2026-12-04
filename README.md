@@ -54,31 +54,42 @@ Class | Method | HTTP request | Description
 *AccoladesApi* | [**getAccolade**](docs/AccoladesApi.md#getaccolade) | **GET** /v1/assets/accolades/{accolade_id} | Get Accolade
 *AccoladesApi* | [**getAccoladeByName**](docs/AccoladesApi.md#getaccoladebyname) | **GET** /v1/assets/accolades/by-name/{name} | Get Accolade By Name
 *AccoladesApi* | [**listAccolades**](docs/AccoladesApi.md#listaccolades) | **GET** /v1/assets/accolades | List Accolades
+*AnalyticsApi* | [**abilityMaxFirstStats**](docs/AnalyticsApi.md#abilitymaxfirststats) | **GET** /v1/analytics/ability-max-first-stats | Ability Max First Stats
 *AnalyticsApi* | [**abilityOrderStats**](docs/AnalyticsApi.md#abilityorderstats) | **GET** /v1/analytics/ability-order-stats | Ability Order Stats
+*AnalyticsApi* | [**abilityOrderTree**](docs/AnalyticsApi.md#abilityordertree) | **GET** /v1/analytics/ability-order-tree | Ability Order Tree
 *AnalyticsApi* | [**badgeDistribution**](docs/AnalyticsApi.md#badgedistribution) | **GET** /v1/analytics/badge-distribution | Badge Distribution
+*AnalyticsApi* | [**buffStats**](docs/AnalyticsApi.md#buffstats) | **GET** /v1/analytics/buff-stats | Buff Stats
 *AnalyticsApi* | [**buildItemStats**](docs/AnalyticsApi.md#builditemstats) | **GET** /v1/analytics/build-item-stats | Build Item Stats
 *AnalyticsApi* | [**gameStats**](docs/AnalyticsApi.md#gamestats) | **GET** /v1/analytics/game-stats | Game Stats
 *AnalyticsApi* | [**heroBanStats**](docs/AnalyticsApi.md#herobanstats) | **GET** /v1/analytics/hero-ban-stats | Hero Ban Stats
-*AnalyticsApi* | [**heroBuildStats**](docs/AnalyticsApi.md#herobuildstats) | **GET** /v1/analytics/hero-build-stats/{hero_id} | Hero Build Stats
+*AnalyticsApi* | [**heroBuildStats**](docs/AnalyticsApi.md#herobuildstats) | **GET** /v1/analytics/hero-build-stats/{hero_id} | Hero Build Stats (one hero)
+*AnalyticsApi* | [**heroBuildStatsByHeroes**](docs/AnalyticsApi.md#herobuildstatsbyheroes) | **GET** /v1/analytics/hero-build-stats | Hero Build Stats
 *AnalyticsApi* | [**heroCombStats**](docs/AnalyticsApi.md#herocombstats) | **GET** /v1/analytics/hero-comb-stats | Hero Comb Stats
 *AnalyticsApi* | [**heroCountersStats**](docs/AnalyticsApi.md#herocountersstats) | **GET** /v1/analytics/hero-counter-stats | Hero Counter Stats
 *AnalyticsApi* | [**heroScoreboard**](docs/AnalyticsApi.md#heroscoreboard) | **GET** /v1/analytics/scoreboards/heroes | Hero Scoreboard
 *AnalyticsApi* | [**heroStats**](docs/AnalyticsApi.md#herostats) | **GET** /v1/analytics/hero-stats | Hero Stats
+*AnalyticsApi* | [**heroSwapStats**](docs/AnalyticsApi.md#heroswapstats) | **GET** /v1/analytics/hero-swap-stats | Hero Swap Stats
 *AnalyticsApi* | [**heroSynergiesStats**](docs/AnalyticsApi.md#herosynergiesstats) | **GET** /v1/analytics/hero-synergy-stats | Hero Synergy Stats
 *AnalyticsApi* | [**itemFlowStats**](docs/AnalyticsApi.md#itemflowstats) | **GET** /v1/analytics/item-flow-stats | Item Flow Stats
 *AnalyticsApi* | [**itemPermutationStats**](docs/AnalyticsApi.md#itempermutationstats) | **GET** /v1/analytics/item-permutation-stats | Item Permutation Stats
 *AnalyticsApi* | [**itemStats**](docs/AnalyticsApi.md#itemstats) | **GET** /v1/analytics/item-stats | Item Stats
+*AnalyticsApi* | [**itemWpaStats**](docs/AnalyticsApi.md#itemwpastats) | **GET** /v1/analytics/item-wpa-stats | Item WPA Stats
 *AnalyticsApi* | [**killDeathStats**](docs/AnalyticsApi.md#killdeathstats) | **GET** /v1/analytics/kill-death-stats | Kill Death Stats
+*AnalyticsApi* | [**laneMatchupStats**](docs/AnalyticsApi.md#lanematchupstats) | **GET** /v1/analytics/lane-matchup-stats | Lane Matchup Stats (Subject to Change)
+*AnalyticsApi* | [**laneSoulCurve**](docs/AnalyticsApi.md#lanesoulcurve) | **GET** /v1/analytics/lane-soul-curve | Lane Soul Curve (Subject to Change)
 *AnalyticsApi* | [**playerPerformanceCurve**](docs/AnalyticsApi.md#playerperformancecurve) | **GET** /v1/analytics/player-performance-curve | Player Performance Curve
 *AnalyticsApi* | [**playerScoreboard**](docs/AnalyticsApi.md#playerscoreboard) | **GET** /v1/analytics/scoreboards/players | Player Scoreboard
 *AnalyticsApi* | [**playerStatsMetrics**](docs/AnalyticsApi.md#playerstatsmetrics) | **GET** /v1/analytics/player-stats/metrics | Player Stats Metrics
 *AssetsBucketApi* | [**fonts**](docs/AssetsBucketApi.md#fonts) | **GET** /v1/assets/fonts | Fonts Index
 *AssetsBucketApi* | [**icons**](docs/AssetsBucketApi.md#icons) | **GET** /v1/assets/icons | Icons Index
 *AssetsBucketApi* | [**images**](docs/AssetsBucketApi.md#images) | **GET** /v1/assets/images | Images Index
+*AssetsBucketApi* | [**models**](docs/AssetsBucketApi.md#models) | **GET** /v1/assets/models | Models Index
 *AssetsBucketApi* | [**sounds**](docs/AssetsBucketApi.md#sounds) | **GET** /v1/assets/sounds | Sounds Index
 *BuildTagsApi* | [**getBuildTag**](docs/BuildTagsApi.md#getbuildtag) | **GET** /v1/assets/build-tags/{build_tag_id} | Get Build Tag
 *BuildTagsApi* | [**getBuildTagByName**](docs/BuildTagsApi.md#getbuildtagbyname) | **GET** /v1/assets/build-tags/by-name/{name} | Get Build Tag By Name
 *BuildTagsApi* | [**listBuildTags**](docs/BuildTagsApi.md#listbuildtags) | **GET** /v1/assets/build-tags | List Build Tags
+*BuildsApi* | [**fetchBuildLive**](docs/BuildsApi.md#fetchbuildlive) | **GET** /v1/builds/{hero_id}/{build_id} | Fetch Live
+*BuildsApi* | [**fetchBuildsByAuthorLive**](docs/BuildsApi.md#fetchbuildsbyauthorlive) | **GET** /v1/builds/by-author/{account_id} | Fetch Live by Author
 *BuildsApi* | [**searchBuilds**](docs/BuildsApi.md#searchbuilds) | **GET** /v1/builds | Search
 *ClientVersionsApi* | [**listClientVersions**](docs/ClientVersionsApi.md#listclientversions) | **GET** /v1/assets/client-versions | List Client Versions
 *ColorsApi* | [**listColors**](docs/ColorsApi.md#listcolors) | **GET** /v1/assets/colors | List Colors
@@ -86,6 +97,12 @@ Class | Method | HTTP request | Description
 *CommandsApi* | [**commandResolve**](docs/CommandsApi.md#commandresolve) | **GET** /v1/commands/resolve | Resolve Command
 *CommandsApi* | [**variablesResolve**](docs/CommandsApi.md#variablesresolve) | **GET** /v1/commands/variables/resolve | Resolve Variables
 *CommandsApi* | [**widgetVersions**](docs/CommandsApi.md#widgetversions) | **GET** /v1/commands/widgets/versions | Widget Versions
+*ConvarsApi* | [**getConvar**](docs/ConvarsApi.md#getconvar) | **GET** /v1/assets/convars/{name} | Get Convar
+*ConvarsApi* | [**listConvars**](docs/ConvarsApi.md#listconvars) | **GET** /v1/assets/convars | List Convars
+*CrosshairApi* | [**codeImage**](docs/CrosshairApi.md#codeimage) | **GET** /v1/crosshair/code/image | Crosshair Code Image
+*CrosshairApi* | [**codeSettings**](docs/CrosshairApi.md#codesettings) | **GET** /v1/crosshair/code/settings | Crosshair Code Settings
+*CrosshairApi* | [**settingsCode**](docs/CrosshairApi.md#settingscode) | **GET** /v1/crosshair/settings/code | Crosshair Settings Code
+*CrosshairApi* | [**settingsImage**](docs/CrosshairApi.md#settingsimage) | **GET** /v1/crosshair/settings/image | Crosshair Settings Image
 *CustomMatchesApi* | [**createCustom**](docs/CustomMatchesApi.md#createcustom) | **POST** /v1/matches/custom/create | Create Match
 *CustomMatchesApi* | [**getCustom**](docs/CustomMatchesApi.md#getcustom) | **GET** /v1/matches/custom/{party_id}/match-id | Get Match ID
 *CustomMatchesApi* | [**leave**](docs/CustomMatchesApi.md#leave) | **POST** /v1/matches/custom/{lobby_id}/leave | Leave Lobby
@@ -103,7 +120,16 @@ Class | Method | HTTP request | Description
 *HeroesApi* | [**listHeroes**](docs/HeroesApi.md#listheroes) | **GET** /v1/assets/heroes | List Heroes
 *InfoApi* | [**healthCheck**](docs/InfoApi.md#healthcheck) | **GET** /v1/info/health | Health Check
 *InfoApi* | [**info**](docs/InfoApi.md#info) | **GET** /v1/info | API Info
+*InfoApi* | [**liveRequests**](docs/InfoApi.md#liverequests) | **GET** /v1/info/live-requests | Live Requests (SSE)
+*InternalApi* | [**addSteamAccount**](docs/InternalApi.md#addsteamaccount) | **POST** /v1/patron/steam-accounts | Add Prioritized Steam Account
+*InternalApi* | [**botFriendStatus**](docs/InternalApi.md#botfriendstatus) | **GET** /v1/patron/steam-accounts/{account_id}/bot-friend | Prioritized Steam Account Bot Friend Status
+*InternalApi* | [**deleteSteamAccount**](docs/InternalApi.md#deletesteamaccount) | **DELETE** /v1/patron/steam-accounts/{account_id} | Remove Prioritized Steam Account
 *InternalApi* | [**ingestSalts**](docs/InternalApi.md#ingestsalts) | **POST** /v1/matches/salts | Match Salts Ingest
+*InternalApi* | [**ingestStatus**](docs/InternalApi.md#ingeststatus) | **GET** /v1/players/{account_id}/ingest-status | Ingest Status
+*InternalApi* | [**listSteamAccounts**](docs/InternalApi.md#liststeamaccounts) | **GET** /v1/patron/steam-accounts | List Prioritized Steam Accounts
+*InternalApi* | [**reactivateSteamAccount**](docs/InternalApi.md#reactivatesteamaccount) | **POST** /v1/patron/steam-accounts/{account_id}/reactivate | Reactivate Prioritized Steam Account
+*InternalApi* | [**replaceSteamAccount**](docs/InternalApi.md#replacesteamaccount) | **PUT** /v1/patron/steam-accounts/{account_id} | Replace Prioritized Steam Account
+*InternalApi* | [**submitFeedback**](docs/InternalApi.md#submitfeedback) | **POST** /v1/feedback | Submit Website Feedback
 *ItemsApi* | [**getItem**](docs/ItemsApi.md#getitem) | **GET** /v1/assets/items/{id_or_class_name} | Get Item
 *ItemsApi* | [**getItemsByHeroId**](docs/ItemsApi.md#getitemsbyheroid) | **GET** /v1/assets/items/by-hero-id/{id} | List Items By Hero
 *ItemsApi* | [**getItemsBySlotType**](docs/ItemsApi.md#getitemsbyslottype) | **GET** /v1/assets/items/by-slot-type/{slot_type} | List Items By Slot Type
@@ -113,13 +139,6 @@ Class | Method | HTTP request | Description
 *LeaderboardApi* | [**leaderboardHero**](docs/LeaderboardApi.md#leaderboardhero) | **GET** /v1/leaderboard/{region}/{hero_id} | Hero Leaderboard
 *LeaderboardApi* | [**leaderboardHeroRaw**](docs/LeaderboardApi.md#leaderboardheroraw) | **GET** /v1/leaderboard/{region}/{hero_id}/raw | Hero Leaderboard as Protobuf
 *LeaderboardApi* | [**leaderboardRaw**](docs/LeaderboardApi.md#leaderboardraw) | **GET** /v1/leaderboard/{region}/raw | Leaderboard as Protobuf
-*LootTablesApi* | [**listLootTables**](docs/LootTablesApi.md#listloottables) | **GET** /v1/assets/loot-tables | List Loot Tables
-*MMRApi* | [**heroMmr**](docs/MMRApi.md#herommr) | **GET** /v1/players/mmr/{hero_id} | Batch Hero MMR
-*MMRApi* | [**heroMmrDistribution**](docs/MMRApi.md#herommrdistribution) | **GET** /v1/players/mmr/distribution/{hero_id} | Hero MMR Distribution
-*MMRApi* | [**heroMmrHistory**](docs/MMRApi.md#herommrhistory) | **GET** /v1/players/{account_id}/mmr-history/{hero_id} | Hero MMR History
-*MMRApi* | [**mmr**](docs/MMRApi.md#mmr) | **GET** /v1/players/mmr | Batch MMR
-*MMRApi* | [**mmrDistribution**](docs/MMRApi.md#mmrdistribution) | **GET** /v1/players/mmr/distribution | MMR Distribution
-*MMRApi* | [**mmrHistory**](docs/MMRApi.md#mmrhistory) | **GET** /v1/players/{account_id}/mmr-history | MMR History
 *MapApi* | [**getMap**](docs/MapApi.md#getmap) | **GET** /v1/assets/map | Map
 *MatchesApi* | [**activeMatches**](docs/MatchesApi.md#activematches) | **GET** /v1/matches/active | Active
 *MatchesApi* | [**activeMatchesRaw**](docs/MatchesApi.md#activematchesraw) | **GET** /v1/matches/active/raw | Active as Protobuf
@@ -133,29 +152,31 @@ Class | Method | HTTP request | Description
 *MatchesApi* | [**urls**](docs/MatchesApi.md#urls) | **GET** /v1/matches/live/urls | Live Broadcast URLs
 *MiscEntitiesApi* | [**getMiscEntity**](docs/MiscEntitiesApi.md#getmiscentity) | **GET** /v1/assets/misc-entities/{id_or_classname} | Get Misc Entity
 *MiscEntitiesApi* | [**listMiscEntities**](docs/MiscEntitiesApi.md#listmiscentities) | **GET** /v1/assets/misc-entities | List Misc Entities
+*ModifiersApi* | [**getModifier**](docs/ModifiersApi.md#getmodifier) | **GET** /v1/assets/modifiers/{id_or_classname} | Get Modifier
+*ModifiersApi* | [**listModifiers**](docs/ModifiersApi.md#listmodifiers) | **GET** /v1/assets/modifiers | List Modifiers
 *NPCUnitsApi* | [**getNpcUnit**](docs/NPCUnitsApi.md#getnpcunit) | **GET** /v1/assets/npc-units/{id_or_classname} | Get NPC Unit
 *NPCUnitsApi* | [**listNpcUnits**](docs/NPCUnitsApi.md#listnpcunits) | **GET** /v1/assets/npc-units | List NPC Units
 *PatchesApi* | [**bigPatchDays**](docs/PatchesApi.md#bigpatchdays) | **GET** /v1/patches/big-days | Big Days
 *PatchesApi* | [**feed**](docs/PatchesApi.md#feed) | **GET** /v1/patches | Notes
-*PatchesApi* | [**feed_0**](docs/PatchesApi.md#feed_0) | **GET** /v2/patches | Notes
-*PlayersApi* | [**accountStats**](docs/PlayersApi.md#accountstats) | **GET** /v1/players/{account_id}/account-stats | Account Stats
-*PlayersApi* | [**card**](docs/PlayersApi.md#card) | **GET** /v1/players/{account_id}/card | Card
+*PatchesApi* | [**feedV2**](docs/PatchesApi.md#feedv2) | **GET** /v2/patches | Notes
 *PlayersApi* | [**enemyStats**](docs/PlayersApi.md#enemystats) | **GET** /v1/players/{account_id}/enemy-stats | Enemy Stats
 *PlayersApi* | [**matchHistory**](docs/PlayersApi.md#matchhistory) | **GET** /v1/players/{account_id}/match-history | Match History
 *PlayersApi* | [**mateStats**](docs/PlayersApi.md#matestats) | **GET** /v1/players/{account_id}/mate-stats | Mate Stats
 *PlayersApi* | [**playerHeroStats**](docs/PlayersApi.md#playerherostats) | **GET** /v1/players/hero-stats | Hero Stats
-*PlayersApi* | [**rankPredict**](docs/PlayersApi.md#rankpredict) | **GET** /v1/players/{account_id}/rank-predict | Rank Predict
-*PlayersApi* | [**rankPredictAvgImage**](docs/PlayersApi.md#rankpredictavgimage) | **GET** /v1/players/rank-predict/image | Rank Predict Avg Image
-*PlayersApi* | [**rankPredictImage**](docs/PlayersApi.md#rankpredictimage) | **GET** /v1/players/{account_id}/rank-predict/image | Rank Predict Image
+*PlayersApi* | [**rank**](docs/PlayersApi.md#rank) | **GET** /v1/players/{account_id}/rank | Rank
+*PlayersApi* | [**rankAvgImage**](docs/PlayersApi.md#rankavgimage) | **GET** /v1/players/rank/image | Rank Avg Image
+*PlayersApi* | [**rankBatch**](docs/PlayersApi.md#rankbatch) | **GET** /v1/players/rank | Batch Rank
+*PlayersApi* | [**rankDistribution**](docs/PlayersApi.md#rankdistribution) | **GET** /v1/players/rank/distribution | Rank Distribution
+*PlayersApi* | [**rankImage**](docs/PlayersApi.md#rankimage) | **GET** /v1/players/{account_id}/rank/image | Rank Image
+*PlayersApi* | [**region**](docs/PlayersApi.md#region) | **GET** /v1/players/{account_id}/region | Region
+*PlayersApi* | [**regionBatch**](docs/PlayersApi.md#regionbatch) | **GET** /v1/players/region | Batch Region
+*RankedSeasonsApi* | [**listRankedSeasons**](docs/RankedSeasonsApi.md#listrankedseasons) | **GET** /v1/assets/ranked-seasons | List Ranked Seasons
 *RanksApi* | [**getRank**](docs/RanksApi.md#getrank) | **GET** /v1/assets/ranks/{tier} | Get Rank
 *RanksApi* | [**listRanks**](docs/RanksApi.md#listranks) | **GET** /v1/assets/ranks | List Ranks
+*RanksApi* | [**subrankImage**](docs/RanksApi.md#subrankimage) | **GET** /v1/assets/ranks/{tier}/{subrank}/image | Rank Subrank Image
 *SQLApi* | [**listTables**](docs/SQLApi.md#listtables) | **GET** /v1/sql/tables | List Tables
 *SQLApi* | [**sql**](docs/SQLApi.md#sql) | **GET** /v1/sql | Query
 *SQLApi* | [**tableSchema**](docs/SQLApi.md#tableschema) | **GET** /v1/sql/tables/{table}/schema | Table Schema
-*ServersApi* | [**ingest**](docs/ServersApi.md#ingest) | **POST** /v1/servers/metrics | Game Server Metric Ingest
-*ServersApi* | [**list**](docs/ServersApi.md#list) | **GET** /v1/servers | List Game Servers
-*ServersApi* | [**status**](docs/ServersApi.md#status) | **POST** /v1/servers/status | Game Server Status
-*ServersApi* | [**steamList**](docs/ServersApi.md#steamlist) | **GET** /v1/servers/steam | List Steam Game Servers
 *SteamApi* | [**steam**](docs/SteamApi.md#steam) | **GET** /v1/players/steam | Batch Steam Profile
 *SteamApi* | [**steamSearch**](docs/SteamApi.md#steamsearch) | **GET** /v1/players/steam-search | Steam Profile Search
 *SteamInfoApi* | [**getAllSteamInfo**](docs/SteamInfoApi.md#getallsteaminfo) | **GET** /v1/assets/steam-info/all | Get All Steam Infos
@@ -174,15 +195,23 @@ Class | Method | HTTP request | Description
  - [AbilityType](docs/AbilityType.md)
  - [AbilityVideos](docs/AbilityVideos.md)
  - [Accolade](docs/Accolade.md)
+ - [AccountRank](docs/AccountRank.md)
  - [ActiveMatch](docs/ActiveMatch.md)
  - [ActiveMatchGameMode](docs/ActiveMatchGameMode.md)
  - [ActiveMatchMode](docs/ActiveMatchMode.md)
  - [ActiveMatchPlayer](docs/ActiveMatchPlayer.md)
  - [ActiveMatchTeam](docs/ActiveMatchTeam.md)
+ - [ActiveMatchTeamStats](docs/ActiveMatchTeamStats.md)
+ - [AddSteamAccountRequest](docs/AddSteamAccountRequest.md)
+ - [AnalyticsAbilityMaxFirstStats](docs/AnalyticsAbilityMaxFirstStats.md)
  - [AnalyticsAbilityOrderStats](docs/AnalyticsAbilityOrderStats.md)
+ - [AnalyticsAbilityOrderTreeNode](docs/AnalyticsAbilityOrderTreeNode.md)
+ - [AnalyticsBuffStats](docs/AnalyticsBuffStats.md)
  - [AnalyticsGameStats](docs/AnalyticsGameStats.md)
  - [AnalyticsHeroStats](docs/AnalyticsHeroStats.md)
  - [BadgeDistribution](docs/BadgeDistribution.md)
+ - [BotFriendStatus](docs/BotFriendStatus.md)
+ - [BreakablePowerupLootParams](docs/BreakablePowerupLootParams.md)
  - [Build](docs/Build.md)
  - [BuildHero](docs/BuildHero.md)
  - [BuildHeroDetails](docs/BuildHeroDetails.md)
@@ -195,28 +224,39 @@ Class | Method | HTTP request | Description
  - [ClickhouseMatchInfo](docs/ClickhouseMatchInfo.md)
  - [ClickhouseSalts](docs/ClickhouseSalts.md)
  - [Color](docs/Color.md)
+ - [ColorGradientStop](docs/ColorGradientStop.md)
  - [ColumnSchema](docs/ColumnSchema.md)
+ - [Convar](docs/Convar.md)
+ - [ConvarType](docs/ConvarType.md)
+ - [CorruptedItemImages](docs/CorruptedItemImages.md)
+ - [CorruptedItemInfo](docs/CorruptedItemInfo.md)
+ - [CorruptedPenalty](docs/CorruptedPenalty.md)
+ - [CorruptedPenaltyEffect](docs/CorruptedPenaltyEffect.md)
+ - [CorruptedTooltipBackers](docs/CorruptedTooltipBackers.md)
  - [CreateCustomRequest](docs/CreateCustomRequest.md)
  - [CreateCustomResponse](docs/CreateCustomResponse.md)
+ - [CrosshairCode](docs/CrosshairCode.md)
  - [Curve](docs/Curve.md)
  - [CurveOrFloat](docs/CurveOrFloat.md)
  - [DamageFlash](docs/DamageFlash.md)
+ - [DeleteSteamAccountResponse](docs/DeleteSteamAccountResponse.md)
  - [DemoQueryJobResponse](docs/DemoQueryJobResponse.md)
  - [DemoQueryRequest](docs/DemoQueryRequest.md)
  - [DemoQueryStatusResponse](docs/DemoQueryStatusResponse.md)
  - [DemoSchemaResponse](docs/DemoSchemaResponse.md)
  - [DependantAbilities](docs/DependantAbilities.md)
- - [DistributionEntry](docs/DistributionEntry.md)
  - [DraftBucket](docs/DraftBucket.md)
  - [DraftBuckets](docs/DraftBuckets.md)
  - [EnemyStats](docs/EnemyStats.md)
  - [FeedItem](docs/FeedItem.md)
  - [FeedItemOneOf](docs/FeedItemOneOf.md)
  - [FeedItemOneOf1](docs/FeedItemOneOf1.md)
+ - [FeedbackKind](docs/FeedbackKind.md)
+ - [FeedbackSubmission](docs/FeedbackSubmission.md)
+ - [FeedbackTarget](docs/FeedbackTarget.md)
  - [FlashData](docs/FlashData.md)
  - [ForumPatch](docs/ForumPatch.md)
  - [GameMode](docs/GameMode.md)
- - [GameServerInfo](docs/GameServerInfo.md)
  - [GenericData](docs/GenericData.md)
  - [GetCustomMatchIdResponse](docs/GetCustomMatchIdResponse.md)
  - [GlitchSettings](docs/GlitchSettings.md)
@@ -225,9 +265,7 @@ Class | Method | HTTP request | Description
  - [HashMapItemSlotTypeVecPurchaseBonusValueInner](docs/HashMapItemSlotTypeVecPurchaseBonusValueInner.md)
  - [HashMapStringLevelInfoValue](docs/HashMapStringLevelInfoValue.md)
  - [HashMapStringOptionDraftBucketingValue](docs/HashMapStringOptionDraftBucketingValue.md)
- - [HashMapStringOptionDraftBucketingValueOneOf](docs/HashMapStringOptionDraftBucketingValueOneOf.md)
  - [HashMapStringScalingStatValue](docs/HashMapStringScalingStatValue.md)
- - [HashMapValue](docs/HashMapValue.md)
  - [Hero](docs/Hero.md)
  - [HeroBanStats](docs/HeroBanStats.md)
  - [HeroBuildStats](docs/HeroBuildStats.md)
@@ -235,51 +273,73 @@ Class | Method | HTTP request | Description
  - [HeroCombStats](docs/HeroCombStats.md)
  - [HeroCounterStats](docs/HeroCounterStats.md)
  - [HeroDescription](docs/HeroDescription.md)
+ - [HeroDevelopmentState](docs/HeroDevelopmentState.md)
  - [HeroEntry](docs/HeroEntry.md)
  - [HeroImages](docs/HeroImages.md)
  - [HeroPhysics](docs/HeroPhysics.md)
+ - [HeroPopularItem](docs/HeroPopularItem.md)
+ - [HeroPopularItems](docs/HeroPopularItems.md)
  - [HeroStats](docs/HeroStats.md)
  - [HeroStatsUI](docs/HeroStatsUI.md)
  - [HeroStatsUIDisplay](docs/HeroStatsUIDisplay.md)
+ - [HeroSwapStats](docs/HeroSwapStats.md)
  - [HeroSynergyStats](docs/HeroSynergyStats.md)
  - [HeroType](docs/HeroType.md)
  - [HorizontalRecoil](docs/HorizontalRecoil.md)
+ - [ImagePair](docs/ImagePair.md)
  - [IngestLiveUrl](docs/IngestLiveUrl.md)
+ - [IngestStatusResponse](docs/IngestStatusResponse.md)
  - [Item](docs/Item.md)
  - [ItemDraftRound](docs/ItemDraftRound.md)
  - [ItemDraftRoundPerGameRound](docs/ItemDraftRoundPerGameRound.md)
  - [ItemFlowEdge](docs/ItemFlowEdge.md)
+ - [ItemFlowLeaveOneOut](docs/ItemFlowLeaveOneOut.md)
  - [ItemFlowNode](docs/ItemFlowNode.md)
  - [ItemFlowStats](docs/ItemFlowStats.md)
  - [ItemFlowSummary](docs/ItemFlowSummary.md)
  - [ItemGroup](docs/ItemGroup.md)
+ - [ItemOneOf](docs/ItemOneOf.md)
+ - [ItemOneOf1](docs/ItemOneOf1.md)
+ - [ItemOneOf2](docs/ItemOneOf2.md)
  - [ItemPermutationStats](docs/ItemPermutationStats.md)
  - [ItemProperty](docs/ItemProperty.md)
  - [ItemSlotType](docs/ItemSlotType.md)
  - [ItemStats](docs/ItemStats.md)
+ - [ItemTooltipBacker](docs/ItemTooltipBacker.md)
+ - [ItemTooltipBackers](docs/ItemTooltipBackers.md)
  - [ItemType](docs/ItemType.md)
+ - [ItemWpaStats](docs/ItemWpaStats.md)
  - [JobStatus](docs/JobStatus.md)
  - [KillDeathStats](docs/KillDeathStats.md)
  - [LaneInfo](docs/LaneInfo.md)
+ - [LaneMatchupStat](docs/LaneMatchupStat.md)
+ - [LaneMatchupStats](docs/LaneMatchupStats.md)
+ - [LaneSoulCurve](docs/LaneSoulCurve.md)
+ - [LaneStatCurve](docs/LaneStatCurve.md)
+ - [LastRankedMatch](docs/LastRankedMatch.md)
  - [Leaderboard](docs/Leaderboard.md)
  - [LeaderboardEntry](docs/LeaderboardEntry.md)
- - [ListServersResponse](docs/ListServersResponse.md)
+ - [ListSteamAccountsResponse](docs/ListSteamAccountsResponse.md)
  - [LiveUrl](docs/LiveUrl.md)
- - [LootEntry](docs/LootEntry.md)
- - [LootTable](docs/LootTable.md)
- - [MMRHistory](docs/MMRHistory.md)
  - [MapData](docs/MapData.md)
+ - [MapDistrict](docs/MapDistrict.md)
+ - [MapEntities](docs/MapEntities.md)
+ - [MapEntity](docs/MapEntity.md)
  - [MapImages](docs/MapImages.md)
  - [MatchPlayer](docs/MatchPlayer.md)
  - [MatchSaltsResponse](docs/MatchSaltsResponse.md)
  - [MatchSpectateResponse](docs/MatchSpectateResponse.md)
  - [MateStats](docs/MateStats.md)
- - [MetricIngestRequest](docs/MetricIngestRequest.md)
+ - [MetricValues](docs/MetricValues.md)
  - [MiniMapOffsets](docs/MiniMapOffsets.md)
  - [MiscEntity](docs/MiscEntity.md)
+ - [Modifier](docs/Modifier.md)
  - [ModifierValue](docs/ModifierValue.md)
+ - [NeutralCamp](docs/NeutralCamp.md)
+ - [NeutralCampKind](docs/NeutralCampKind.md)
  - [NewPlayerMetrics](docs/NewPlayerMetrics.md)
  - [NpcUnit](docs/NpcUnit.md)
+ - [NpcWeaponInfo](docs/NpcWeaponInfo.md)
  - [ObjectiveParams](docs/ObjectiveParams.md)
  - [ObjectivePosition](docs/ObjectivePosition.md)
  - [OutcomeToWeights](docs/OutcomeToWeights.md)
@@ -288,19 +348,19 @@ Class | Method | HTTP request | Description
  - [PatchCategory](docs/PatchCategory.md)
  - [PatchGuid](docs/PatchGuid.md)
  - [Pickup](docs/Pickup.md)
- - [PlayerAccountHeroStats](docs/PlayerAccountHeroStats.md)
- - [PlayerAccountStats](docs/PlayerAccountStats.md)
- - [PlayerCard](docs/PlayerCard.md)
- - [PlayerCardSlot](docs/PlayerCardSlot.md)
- - [PlayerCardSlotHero](docs/PlayerCardSlotHero.md)
- - [PlayerCardSlotStat](docs/PlayerCardSlotStat.md)
+ - [PlayerClusterMonth](docs/PlayerClusterMonth.md)
  - [PlayerEntry](docs/PlayerEntry.md)
  - [PlayerMatchHistoryEntry](docs/PlayerMatchHistoryEntry.md)
  - [PlayerPerformanceCurvePoint](docs/PlayerPerformanceCurvePoint.md)
+ - [PlayerRegionResponse](docs/PlayerRegionResponse.md)
+ - [PlayerStatsMetricsBucket](docs/PlayerStatsMetricsBucket.md)
+ - [PlayerStatsMetricsResponse](docs/PlayerStatsMetricsResponse.md)
  - [Rank](docs/Rank.md)
+ - [RankDistributionEntry](docs/RankDistributionEntry.md)
  - [RankImages](docs/RankImages.md)
- - [RankPredictResponse](docs/RankPredictResponse.md)
- - [RankPrediction](docs/RankPrediction.md)
+ - [RankInfo](docs/RankInfo.md)
+ - [RankResponse](docs/RankResponse.md)
+ - [RankedSeason](docs/RankedSeason.md)
  - [RawAbilityUpgrade](docs/RawAbilityUpgrade.md)
  - [RawAbilityUpgradePropertyUpgrade](docs/RawAbilityUpgradePropertyUpgrade.md)
  - [RawCustomCrosshairSettings](docs/RawCustomCrosshairSettings.md)
@@ -313,14 +373,17 @@ Class | Method | HTTP request | Description
  - [RecoilRange](docs/RecoilRange.md)
  - [RegionMode](docs/RegionMode.md)
  - [RejuvParams](docs/RejuvParams.md)
+ - [ReplaceSteamAccountRequest](docs/ReplaceSteamAccountRequest.md)
  - [ScriptValues](docs/ScriptValues.md)
+ - [SeasonInterval](docs/SeasonInterval.md)
  - [ServerRegion](docs/ServerRegion.md)
- - [ServerStatusRequest](docs/ServerStatusRequest.md)
- - [ServerStatusResponse](docs/ServerStatusResponse.md)
+ - [Settings](docs/Settings.md)
  - [ShopSpiritStatsDisplay](docs/ShopSpiritStatsDisplay.md)
  - [ShopStatDisplay](docs/ShopStatDisplay.md)
  - [ShopVitalityStatsDisplay](docs/ShopVitalityStatsDisplay.md)
  - [ShopWeaponStatsDisplay](docs/ShopWeaponStatsDisplay.md)
+ - [SlotsSummary](docs/SlotsSummary.md)
+ - [SourceLocation](docs/SourceLocation.md)
  - [SpreadPenalty](docs/SpreadPenalty.md)
  - [StartingStat](docs/StartingStat.md)
  - [StartingStats](docs/StartingStats.md)
@@ -328,12 +391,14 @@ Class | Method | HTTP request | Description
  - [StatsUsageFlag](docs/StatsUsageFlag.md)
  - [Status](docs/Status.md)
  - [StatusServices](docs/StatusServices.md)
+ - [SteamAccountListItem](docs/SteamAccountListItem.md)
+ - [SteamAccountResponse](docs/SteamAccountResponse.md)
  - [SteamFriend](docs/SteamFriend.md)
  - [SteamInfo](docs/SteamInfo.md)
  - [SteamNews](docs/SteamNews.md)
  - [SteamProfile](docs/SteamProfile.md)
- - [SteamServer](docs/SteamServer.md)
  - [StreetBrawl](docs/StreetBrawl.md)
+ - [StringOrNumber](docs/StringOrNumber.md)
  - [SubclassBulletResistModifier](docs/SubclassBulletResistModifier.md)
  - [SubclassBulletResistModifierSubclass](docs/SubclassBulletResistModifierSubclass.md)
  - [SubclassEmpoweredModifierLevel](docs/SubclassEmpoweredModifierLevel.md)
@@ -342,6 +407,8 @@ Class | Method | HTTP request | Description
  - [SubclassIntrinsicModifiersSubclass](docs/SubclassIntrinsicModifiersSubclass.md)
  - [SubclassModifierDefinition](docs/SubclassModifierDefinition.md)
  - [SubclassModifierDefinitionSubclass](docs/SubclassModifierDefinitionSubclass.md)
+ - [SubclassNeutralDamageGrowth](docs/SubclassNeutralDamageGrowth.md)
+ - [SubclassNeutralDamageGrowthSubclass](docs/SubclassNeutralDamageGrowthSubclass.md)
  - [SubclassObjectiveHealthGrowthPhase](docs/SubclassObjectiveHealthGrowthPhase.md)
  - [SubclassObjectiveHealthGrowthPhaseSubclass](docs/SubclassObjectiveHealthGrowthPhaseSubclass.md)
  - [SubclassObjectiveRegen](docs/SubclassObjectiveRegen.md)
@@ -351,7 +418,9 @@ Class | Method | HTTP request | Description
  - [SubclassTrooperDamageReduction](docs/SubclassTrooperDamageReduction.md)
  - [SubclassTrooperDamageReductionSubclass](docs/SubclassTrooperDamageReductionSubclass.md)
  - [TableSchemaResponse](docs/TableSchemaResponse.md)
+ - [TableSchemaRow](docs/TableSchemaRow.md)
  - [TableSize](docs/TableSize.md)
+ - [TeamModels](docs/TeamModels.md)
  - [TooltipDetailsBlock](docs/TooltipDetailsBlock.md)
  - [TooltipDetailsBlockProperty](docs/TooltipDetailsBlockProperty.md)
  - [TooltipDetailsInfoSection](docs/TooltipDetailsInfoSection.md)
@@ -364,8 +433,10 @@ Class | Method | HTTP request | Description
  - [VariableCategory](docs/VariableCategory.md)
  - [VariableDescription](docs/VariableDescription.md)
  - [VerticalRecoil](docs/VerticalRecoil.md)
+ - [Viewport](docs/Viewport.md)
  - [Weapon](docs/Weapon.md)
  - [WeaponInfo](docs/WeaponInfo.md)
+ - [WpaGrade](docs/WpaGrade.md)
  - [ZiplanePath](docs/ZiplanePath.md)
 
 

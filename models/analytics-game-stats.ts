@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Deadlock API
- *  ## API Clients  We have auto generated and updated clients for many languages. You can find them here: [https://github.com/deadlock-api/openapi-clients](https://github.com/deadlock-api/openapi-clients)  ## Support the Deadlock API  Whether you\'re building your own database, developing data science projects, or enhancing your website with game and player analytics, the Deadlock API has the data you need.  Your sponsorship helps keep this resource open, free and future-proof for everyone. By supporting the Deadlock API, you will enable continued development, new features and reliable access for developers, analysts and streamers worldwide.  Help us continue to provide the data you need - sponsor the Deadlock API today!  **-> You can Sponsor the Deadlock API on [Patreon](https://www.patreon.com/c/user?u=68961896) or [GitHub](https://github.com/sponsors/raimannma)**  ## Disclaimer _deadlock-api.com is not endorsed by Valve and does not reflect the views or opinions of Valve or anyone officially involved in producing or managing Valve properties. Valve and all associated properties are trademarks or registered trademarks of Valve Corporation_         
+ *  ## API Clients  We have auto generated and updated clients for many languages. You can find them here: [https://github.com/deadlock-api/openapi-clients](https://github.com/deadlock-api/openapi-clients)  ## Load Shedding  Endpoints backed by the database queue uncached queries when it is busy. If a query waits too long, the request fails with `503 Service Unavailable` and a `Retry-After` header: wait that many seconds before retrying, and don\'t send many uncached requests in parallel from one client. Requests with an API key have a larger share of the queue.  A query that runs into the time limit fails with `504 Gateway Timeout`. The same request then fails right away for a few minutes instead of running again; the `Retry-After` header says how many seconds are left. Narrow the filters instead of retrying the same request.  ## Support the Deadlock API  Whether you\'re building your own database, developing data science projects, or enhancing your website with game and player analytics, the Deadlock API has the data you need.  Your sponsorship helps keep this resource open, free and future-proof for everyone. By supporting the Deadlock API, you will enable continued development, new features and reliable access for developers, analysts and streamers worldwide.  Help us continue to provide the data you need - sponsor the Deadlock API today!  **-> You can Sponsor the Deadlock API on [Patreon](https://www.patreon.com/c/user?u=68961896) or [GitHub](https://github.com/sponsors/raimannma)**  ## Disclaimer _deadlock-api.com is not endorsed by Valve and does not reflect the views or opinions of Valve or anyone officially involved in producing or managing Valve properties. Valve and all associated properties are trademarks or registered trademarks of Valve Corporation_         
  *
  * The version of the OpenAPI document: 0.1.0
  * 
@@ -30,16 +30,48 @@ export interface AnalyticsGameStats {
     'avg_ending_level': number;
     'avg_first_mid_boss_time_s': number;
     'avg_first_objective_destroyed_time_s': number;
+    /**
+     * Average game time (seconds) of a player\'s first permanent buff pickup. Only matches since build 6712 (2026-09-29) record pickup times; `null` when the bucket has none.
+     */
+    'avg_first_permanent_buff_time_s'?: number | null;
+    /**
+     * Average souls per player per match from the Assassinate ability
+     */
+    'avg_gold_ability_assassinate': number;
+    /**
+     * Average souls per player per match from assists (part of the hero kill souls)
+     */
+    'avg_gold_assists': number;
     'avg_gold_boss': number;
     'avg_gold_boss_orb': number;
+    /**
+     * Average souls per player per match from breakables (crates, statues)
+     */
+    'avg_gold_breakable': number;
     'avg_gold_death_loss': number;
     'avg_gold_denied': number;
+    /**
+     * Average souls per player per match from the Cultist Sacrifice item
+     */
+    'avg_gold_item_cultist_sacrifice': number;
+    /**
+     * Average souls per player per match from the Golden Goose Egg item
+     */
+    'avg_gold_item_goose_egg': number;
+    /**
+     * Average souls per player per match from the Trophy Collector item
+     */
+    'avg_gold_item_trophy_collector': number;
     'avg_gold_lane_creep': number;
     'avg_gold_lane_creep_orbs': number;
     'avg_gold_neutral_creep': number;
     'avg_gold_neutral_creep_orbs': number;
     'avg_gold_player': number;
     'avg_gold_player_orbs': number;
+    /**
+     * Average souls per player per match from the team bonus
+     */
+    'avg_gold_team_bonus': number;
     'avg_gold_treasure': number;
     'avg_heal_prevented': number;
     'avg_kd_ratio': number;
@@ -49,6 +81,14 @@ export interface AnalyticsGameStats {
     'avg_net_worth': number;
     'avg_neutral_damage': number;
     'avg_neutral_kills': number;
+    /**
+     * Average permanent buff (power-up) pickups per player per match. Buff types: <https://api.deadlock-api.com/v1/assets/misc-entities>
+     */
+    'avg_permanent_buffs': number;
+    /**
+     * Average permanent buff pickups per player per minute of match time.
+     */
+    'avg_permanent_buffs_per_min': number;
     'avg_player_damage': number;
     'avg_player_damage_taken': number;
     'avg_player_healing': number;

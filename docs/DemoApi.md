@@ -12,7 +12,7 @@ All URIs are relative to *https://api.deadlock-api.com*
 # **liveQuery**
 > liveQuery()
 
- Run a SQL query over a match\'s **live** broadcast and stream result rows over Server-Sent Events as the match plays, instead of waiting for the demo to finish (see the async `/demo/query`).  Provide either `match_id` (the server spectates the lobby to obtain the broadcast URL) or an explicit `broadcast_url` from `/live/urls`.  Projection/filter queries emit rows continuously as they are decoded. A whole-match aggregation (`GROUP BY` / `ORDER BY`) can only produce its final rows once the broadcast ends.  ### Rate Limits: | Type | Limit | | ---- | ----- | | IP | 20req/m | | Global | 100req/m | 
+ Run a SQL query over a match\'s **live** broadcast and stream result rows over Server-Sent Events as the match plays, instead of waiting for the demo to finish (see the async `/demo/query`).  Provide either `match_id` (the server spectates the lobby to obtain the broadcast URL) or an explicit `broadcast_url` from `/live/urls`.  Projection/filter queries emit rows continuously as they are decoded. A whole-match aggregation (`GROUP BY` / `ORDER BY`) can only produce its final rows once the broadcast ends.  **Joining controllers and pawns:** while a hero is dead, `CCitadelPlayerController.m_hPawn` points at a `CCitadelObserverPawn`, not the hero\'s `CCitadelPlayerPawn`. Join controllers to hero pawns by hero id or pawn entity index rather than through `m_hPawn`.  A limited number of live queries per client (API key, or IP without one) stream at once, 16 by default. One more ends the client\'s oldest stream with an `error` event (status 409), so open a new stream only when you no longer need an old one. A `429` means the server as a whole is at its live query limit.  A query whose result rows queue up unread (a client not reading the stream, or a join/aggregation that holds rows until the broadcast ends) is stopped with an `error` event once it buffers too much (128 MiB by default).  ### Rate Limits: > A match spectated within the last hour is served from cache and does not count against the spectate limits.  | Type | Limit | | ---- | ----- | | IP | Every query: 20req/min<br>Spectating a `match_id` without API key: 6req/h<br>Spectating a `match_id` with API key: - | | Key | Every query: -<br>Spectating a `match_id` without API key: -<br>Spectating a `match_id` with API key: 10req/10min, 50req/h | | Global | Every query: 100req/min<br>Spectating a `match_id` without API key: 60req/10min, 300req/h<br>Spectating a `match_id` with API key: 20req/10min, 100req/h | 
 
 ### Example
 
@@ -62,7 +62,7 @@ No authorization required
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**200** | SSE stream of result rows. Each &#x60;message&#x60; event\&#39;s &#x60;data&#x60; is one result row as a JSON object; a terminal &#x60;end&#x60; event marks the end of the broadcast, and an &#x60;error&#x60; event carries any mid-stream failure. |  -  |
+|**200** | SSE stream of result rows. Each &#x60;message&#x60; event\&#39;s &#x60;data&#x60; is one result row as a JSON object; a terminal &#x60;end&#x60; event marks the end of the broadcast, and an &#x60;error&#x60; event carries any mid-stream failure. While the broadcast relay is still spinning up (common right after spectating a fresh match), &#x60;status&#x60; events report retry progress instead of the stream going quiet. |  -  |
 |**400** | Neither match_id nor broadcast_url given, or the query is invalid. |  -  |
 |**429** | Rate limit exceeded |  -  |
 |**500** | Failed to start the live query |  -  |
@@ -117,11 +117,12 @@ No authorization required
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**200** |  |  -  |
+|**200** | OK |  -  |
 |**400** | Provided parameters are invalid. |  -  |
 |**404** | No demo / salts available for the match |  -  |
 |**429** | Rate limit exceeded |  -  |
 |**500** | Reading the demo schema failed |  -  |
+|**502** | Valve\&#39;s replay server failed to serve the demo |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -172,7 +173,7 @@ No authorization required
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-|**200** |  |  -  |
+|**200** | OK |  -  |
 |**404** | Job not found or expired |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -180,7 +181,7 @@ No authorization required
 # **submit**
 > DemoQueryJobResponse submit(demoQueryRequest)
 
- Submit a SQL query against a match\'s demo file. The work (download + decompress + parse + query) takes ~55s, so this is asynchronous: the endpoint returns a `job_id` you poll via `/demo/query/{job_id}`. Once done, the status response carries a public URL to the result artifact (Parquet or NDJSON).  Identical `(match_id, query, format)` submissions are deduplicated and reuse a cached result.  ### Rate Limits: | Type | Limit | | ---- | ----- | | IP | 20req/h | | Key | 200req/h | | Global | 400req/h | 
+ Submit a SQL query against a match\'s demo file. The work (download + decompress + parse + query) takes ~13s on average and up to about a minute, so this is asynchronous: the endpoint returns a `job_id` you poll via `/demo/query/{job_id}`. Once done, the status response carries a public URL to the result artifact (Parquet or NDJSON).  The query is planned against the demo\'s schema (see `/demo/schema`) before it is queued, so an unknown table or column is rejected right away with a `400`.  Identical `(match_id, query, format)` submissions are deduplicated and reuse a cached result.  **Joining controllers and pawns:** while a hero is dead, `CCitadelPlayerController.m_hPawn` points at a `CCitadelObserverPawn`, not the hero\'s `CCitadelPlayerPawn`. Join controllers to hero pawns by hero id or pawn entity index rather than through `m_hPawn`.  ### Rate Limits: | Type | Limit | | ---- | ----- | | IP | 200req/h | | Key | 400req/h | | Global | 1200req/h | 
 
 ### Example
 
@@ -227,10 +228,11 @@ No authorization required
 |-------------|-------------|------------------|
 |**200** | Job already exists (deduplicated) |  -  |
 |**202** | Job queued |  -  |
-|**400** | Provided parameters are invalid. |  -  |
+|**400** | Provided parameters are invalid, or the query does not plan against the demo\&#39;s schema. |  -  |
 |**404** | No demo / salts available for the match |  -  |
 |**429** | Rate limit exceeded or queue full |  -  |
 |**500** | Failed to queue the job |  -  |
+|**502** | Valve\&#39;s replay server failed to serve the demo |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

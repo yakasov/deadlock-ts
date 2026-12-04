@@ -1,6 +1,6 @@
 /**
  * Deadlock API
- *  ## API Clients  We have auto generated and updated clients for many languages. You can find them here: [https://github.com/deadlock-api/openapi-clients](https://github.com/deadlock-api/openapi-clients)  ## Support the Deadlock API  Whether you\'re building your own database, developing data science projects, or enhancing your website with game and player analytics, the Deadlock API has the data you need.  Your sponsorship helps keep this resource open, free and future-proof for everyone. By supporting the Deadlock API, you will enable continued development, new features and reliable access for developers, analysts and streamers worldwide.  Help us continue to provide the data you need - sponsor the Deadlock API today!  **-> You can Sponsor the Deadlock API on [Patreon](https://www.patreon.com/c/user?u=68961896) or [GitHub](https://github.com/sponsors/raimannma)**  ## Disclaimer _deadlock-api.com is not endorsed by Valve and does not reflect the views or opinions of Valve or anyone officially involved in producing or managing Valve properties. Valve and all associated properties are trademarks or registered trademarks of Valve Corporation_
+ *  ## API Clients  We have auto generated and updated clients for many languages. You can find them here: [https://github.com/deadlock-api/openapi-clients](https://github.com/deadlock-api/openapi-clients)  ## Load Shedding  Endpoints backed by the database queue uncached queries when it is busy. If a query waits too long, the request fails with `503 Service Unavailable` and a `Retry-After` header: wait that many seconds before retrying, and don\'t send many uncached requests in parallel from one client. Requests with an API key have a larger share of the queue.  A query that runs into the time limit fails with `504 Gateway Timeout`. The same request then fails right away for a few minutes instead of running again; the `Retry-After` header says how many seconds are left. Narrow the filters instead of retrying the same request.  ## Support the Deadlock API  Whether you\'re building your own database, developing data science projects, or enhancing your website with game and player analytics, the Deadlock API has the data you need.  Your sponsorship helps keep this resource open, free and future-proof for everyone. By supporting the Deadlock API, you will enable continued development, new features and reliable access for developers, analysts and streamers worldwide.  Help us continue to provide the data you need - sponsor the Deadlock API today!  **-> You can Sponsor the Deadlock API on [Patreon](https://www.patreon.com/c/user?u=68961896) or [GitHub](https://github.com/sponsors/raimannma)**  ## Disclaimer _deadlock-api.com is not endorsed by Valve and does not reflect the views or opinions of Valve or anyone officially involved in producing or managing Valve properties. Valve and all associated properties are trademarks or registered trademarks of Valve Corporation_
  *
  * The version of the OpenAPI document: 0.1.0
  *
@@ -21,19 +21,21 @@ export declare const MiscEntitiesApiAxiosParamCreator: (configuration?: Configur
      * Returns a single misc entity by numeric id or by `class_name` (case-insensitive).
      * @summary Get Misc Entity
      * @param {string} idOrClassname Misc entity id (&#x60;murmurhash2(class_name)&#x60;) or &#x60;class_name&#x60;
+     * @param {GetMiscEntityLanguageEnum} [language] Language code. Defaults to &#x60;english&#x60;.
      * @param {number | null} [clientVersion] Client/game version (e.g. &#x60;6518&#x60;). Defaults to the latest known version.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    getMiscEntity: (idOrClassname: string, clientVersion?: number | null, options?: RawAxiosRequestConfig) => Promise<RequestArgs>;
+    getMiscEntity: (idOrClassname: string, language?: GetMiscEntityLanguageEnum, clientVersion?: number | null, options?: RawAxiosRequestConfig) => Promise<RequestArgs>;
     /**
-     * Returns the per-misc-entity metadata used by the game client, parsed from the patch\'s KV3 source files.
+     * Returns the per-misc-entity metadata used by the game client, parsed from the patch\'s KV3 source files. Pickup labels (`name`) and permanent buff stat names (`buff_type_name`) are localized into the requested `language`; the raw tokens stay in `name_loc_string` / `buff_type_loc_string`.
      * @summary List Misc Entities
+     * @param {ListMiscEntitiesLanguageEnum} [language] Language code. Defaults to &#x60;english&#x60;.
      * @param {number | null} [clientVersion] Client/game version (e.g. &#x60;6518&#x60;). Defaults to the latest known version.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    listMiscEntities: (clientVersion?: number | null, options?: RawAxiosRequestConfig) => Promise<RequestArgs>;
+    listMiscEntities: (language?: ListMiscEntitiesLanguageEnum, clientVersion?: number | null, options?: RawAxiosRequestConfig) => Promise<RequestArgs>;
 };
 /**
  * MiscEntitiesApi - functional programming interface
@@ -43,19 +45,21 @@ export declare const MiscEntitiesApiFp: (configuration?: Configuration) => {
      * Returns a single misc entity by numeric id or by `class_name` (case-insensitive).
      * @summary Get Misc Entity
      * @param {string} idOrClassname Misc entity id (&#x60;murmurhash2(class_name)&#x60;) or &#x60;class_name&#x60;
+     * @param {GetMiscEntityLanguageEnum} [language] Language code. Defaults to &#x60;english&#x60;.
      * @param {number | null} [clientVersion] Client/game version (e.g. &#x60;6518&#x60;). Defaults to the latest known version.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    getMiscEntity(idOrClassname: string, clientVersion?: number | null, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<MiscEntity>>;
+    getMiscEntity(idOrClassname: string, language?: GetMiscEntityLanguageEnum, clientVersion?: number | null, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<MiscEntity>>;
     /**
-     * Returns the per-misc-entity metadata used by the game client, parsed from the patch\'s KV3 source files.
+     * Returns the per-misc-entity metadata used by the game client, parsed from the patch\'s KV3 source files. Pickup labels (`name`) and permanent buff stat names (`buff_type_name`) are localized into the requested `language`; the raw tokens stay in `name_loc_string` / `buff_type_loc_string`.
      * @summary List Misc Entities
+     * @param {ListMiscEntitiesLanguageEnum} [language] Language code. Defaults to &#x60;english&#x60;.
      * @param {number | null} [clientVersion] Client/game version (e.g. &#x60;6518&#x60;). Defaults to the latest known version.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    listMiscEntities(clientVersion?: number | null, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<MiscEntity>>>;
+    listMiscEntities(language?: ListMiscEntitiesLanguageEnum, clientVersion?: number | null, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<MiscEntity>>>;
 };
 /**
  * MiscEntitiesApi - factory interface
@@ -70,7 +74,7 @@ export declare const MiscEntitiesApiFactory: (configuration?: Configuration, bas
      */
     getMiscEntity(requestParameters: MiscEntitiesApiGetMiscEntityRequest, options?: RawAxiosRequestConfig): AxiosPromise<MiscEntity>;
     /**
-     * Returns the per-misc-entity metadata used by the game client, parsed from the patch\'s KV3 source files.
+     * Returns the per-misc-entity metadata used by the game client, parsed from the patch\'s KV3 source files. Pickup labels (`name`) and permanent buff stat names (`buff_type_name`) are localized into the requested `language`; the raw tokens stay in `name_loc_string` / `buff_type_loc_string`.
      * @summary List Misc Entities
      * @param {MiscEntitiesApiListMiscEntitiesRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
@@ -87,6 +91,10 @@ export interface MiscEntitiesApiGetMiscEntityRequest {
      */
     readonly idOrClassname: string;
     /**
+     * Language code. Defaults to &#x60;english&#x60;.
+     */
+    readonly language?: GetMiscEntityLanguageEnum;
+    /**
      * Client/game version (e.g. &#x60;6518&#x60;). Defaults to the latest known version.
      */
     readonly clientVersion?: number | null;
@@ -95,6 +103,10 @@ export interface MiscEntitiesApiGetMiscEntityRequest {
  * Request parameters for listMiscEntities operation in MiscEntitiesApi.
  */
 export interface MiscEntitiesApiListMiscEntitiesRequest {
+    /**
+     * Language code. Defaults to &#x60;english&#x60;.
+     */
+    readonly language?: ListMiscEntitiesLanguageEnum;
     /**
      * Client/game version (e.g. &#x60;6518&#x60;). Defaults to the latest known version.
      */
@@ -111,14 +123,78 @@ export declare class MiscEntitiesApi extends BaseAPI {
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    getMiscEntity(requestParameters: MiscEntitiesApiGetMiscEntityRequest, options?: RawAxiosRequestConfig): Promise<import("axios").AxiosResponse<MiscEntity, any, {}>>;
+    getMiscEntity(requestParameters: MiscEntitiesApiGetMiscEntityRequest, options?: RawAxiosRequestConfig): Promise<import("axios").AxiosResponse<MiscEntity, any, {}, any>>;
     /**
-     * Returns the per-misc-entity metadata used by the game client, parsed from the patch\'s KV3 source files.
+     * Returns the per-misc-entity metadata used by the game client, parsed from the patch\'s KV3 source files. Pickup labels (`name`) and permanent buff stat names (`buff_type_name`) are localized into the requested `language`; the raw tokens stay in `name_loc_string` / `buff_type_loc_string`.
      * @summary List Misc Entities
      * @param {MiscEntitiesApiListMiscEntitiesRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    listMiscEntities(requestParameters?: MiscEntitiesApiListMiscEntitiesRequest, options?: RawAxiosRequestConfig): Promise<import("axios").AxiosResponse<MiscEntity[], any, {}>>;
+    listMiscEntities(requestParameters?: MiscEntitiesApiListMiscEntitiesRequest, options?: RawAxiosRequestConfig): Promise<import("axios").AxiosResponse<MiscEntity[], any, {}, any>>;
 }
+export declare const GetMiscEntityLanguageEnum: {
+    readonly Brazilian: "brazilian";
+    readonly Bulgarian: "bulgarian";
+    readonly Czech: "czech";
+    readonly Danish: "danish";
+    readonly Dutch: "dutch";
+    readonly English: "english";
+    readonly Finnish: "finnish";
+    readonly French: "french";
+    readonly German: "german";
+    readonly Greek: "greek";
+    readonly Hungarian: "hungarian";
+    readonly Indonesian: "indonesian";
+    readonly Italian: "italian";
+    readonly Japanese: "japanese";
+    readonly Koreana: "koreana";
+    readonly Latam: "latam";
+    readonly Norwegian: "norwegian";
+    readonly Polish: "polish";
+    readonly Portuguese: "portuguese";
+    readonly Romanian: "romanian";
+    readonly Russian: "russian";
+    readonly Schinese: "schinese";
+    readonly Spanish: "spanish";
+    readonly Swedish: "swedish";
+    readonly Tchinese: "tchinese";
+    readonly Thai: "thai";
+    readonly Turkish: "turkish";
+    readonly Ukrainian: "ukrainian";
+    readonly Vietnamese: "vietnamese";
+};
+export type GetMiscEntityLanguageEnum = typeof GetMiscEntityLanguageEnum[keyof typeof GetMiscEntityLanguageEnum];
+export declare const ListMiscEntitiesLanguageEnum: {
+    readonly Brazilian: "brazilian";
+    readonly Bulgarian: "bulgarian";
+    readonly Czech: "czech";
+    readonly Danish: "danish";
+    readonly Dutch: "dutch";
+    readonly English: "english";
+    readonly Finnish: "finnish";
+    readonly French: "french";
+    readonly German: "german";
+    readonly Greek: "greek";
+    readonly Hungarian: "hungarian";
+    readonly Indonesian: "indonesian";
+    readonly Italian: "italian";
+    readonly Japanese: "japanese";
+    readonly Koreana: "koreana";
+    readonly Latam: "latam";
+    readonly Norwegian: "norwegian";
+    readonly Polish: "polish";
+    readonly Portuguese: "portuguese";
+    readonly Romanian: "romanian";
+    readonly Russian: "russian";
+    readonly Schinese: "schinese";
+    readonly Spanish: "spanish";
+    readonly Swedish: "swedish";
+    readonly Tchinese: "tchinese";
+    readonly Thai: "thai";
+    readonly Turkish: "turkish";
+    readonly Ukrainian: "ukrainian";
+    readonly Vietnamese: "vietnamese";
+};
+export type ListMiscEntitiesLanguageEnum = typeof ListMiscEntitiesLanguageEnum[keyof typeof ListMiscEntitiesLanguageEnum];
 //# sourceMappingURL=misc-entities-api.d.ts.map
